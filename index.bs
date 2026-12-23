@@ -395,9 +395,9 @@ interface ContactsManager {
     1. Let |selectedContacts| be the result of [=launching a contact picker=] with |options|'
        `multiple` member and |properties|. If this fails, then:
       1. [=Queue a contact picker task=] to run these steps:
-        1. [=Reject=] |promise| an {{InvalidStateError}} {{DOMException}}.
+        1. [=Reject=] |promise| with an {{InvalidStateError}} {{DOMException}}.
         1. Unset |navigable|'s [=contact picker is showing flag=].
-        1. Abort these steps.
+      1. Abort these parallel steps.
     1. Unset |navigable|'s [=contact picker is showing flag=].
     1. [=Queue a contact picker task=] to run these steps:
       1. Let |contacts| be an empty [=list=].
