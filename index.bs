@@ -402,22 +402,17 @@ interface ContactsManager {
     1. [=Queue a contact picker task=] to run these steps:
       1. Let |contacts| be an empty [=list=].
       1. [=list/For each=] |selectedContact| in |selectedContacts|:
-        1. Let |contact| be a new {{ContactInfo}} with:
-          : {{ContactInfo/address}}
-          :: |selectedContact|'s [=user contact/addresses=] if |properties| [=list/contains=]
-            "`address`", otherwise undefined.
-          : {{ContactInfo/email}}
-          :: |selectedContact|'s [=user contact/emails=] if |properties| [=list/contains=]
-             "`email`", otherwise undefined.
-          : {{ContactInfo/icon}}
-          :: |selectedContact|'s [=user contact/icons=] if |properties| [=list/contains=]
-            "`icon`", otherwise undefined.
-          : {{ContactInfo/name}}
-          :: |selectedContact|'s [=user contact/names=] if |properties| [=list/contains=]
-             "`name`", otherwise undefined.
-          : {{ContactInfo/tel}}
-          :: |selectedContact|'s [=user contact/numbers=] if |properties| [=list/contains=]
-             "`tel`", otherwise undefined.
+        1. Let |contact| be a new {{ContactInfo}}.
+        1. If |properties| [=list/contains=] "`address`", then set
+           |contact|["{{ContactInfo/address}}"] to |selectedContact|'s [=user contact/addresses=].
+        1. If |properties| [=list/contains=] "`email`", then set
+           |contact|["{{ContactInfo/email}}"] to |selectedContact|'s [=user contact/emails=].
+        1. If |properties| [=list/contains=] "`icon`", then set
+           |contact|["{{ContactInfo/icon}}"] to |selectedContact|'s [=user contact/icons=].
+        1. If |properties| [=list/contains=] "`name`", then set
+           |contact|["{{ContactInfo/name}}"] to |selectedContact|'s [=user contact/names=].
+        1. If |properties| [=list/contains=] "`tel`", then set
+           |contact|["{{ContactInfo/tel}}"] to |selectedContact|'s [=user contact/numbers=].
         1. [=list/Append=] |contact| to |contacts|.
       1. Resolve |promise| with |contacts|.
   1. Return |promise|.
