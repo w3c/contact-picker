@@ -95,8 +95,8 @@ consent.
   <pre class="lang-js">
     selectRecipientButton.addEventListener('click', async () => {
 
-      // We are unsure if icons are supported, or can be provided by the browser.
-      if ((await navigator.contacts.getProperties()).includes('icon')) {
+      const properties = await navigator.contacts.getProperties();
+      if (properties.includes('name') && properties.includes('icon')) {
         const contacts = await navigator.contacts.select(['name', 'icon']);
 
         if (!contacts.length) {
