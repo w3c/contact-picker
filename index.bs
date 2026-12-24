@@ -366,7 +366,9 @@ interface ContactsManager {
 
   1. Let |promise| be [=a new promise=].
   1. Run the following steps [=in parallel=]:
-      1. Resolve |promise| with [=contacts source=]'s [=contacts source/supported properties=].
+    1. Let |properties| be [=contacts source=]'s [=contacts source/supported properties=].
+    1. [=Queue a contact picker task=] to run these steps:
+      1. [=Resolve=] |promise| with |properties|.
   1. Return |promise|.
 
 </div>
