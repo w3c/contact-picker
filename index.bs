@@ -475,7 +475,7 @@ Unfortunately, even with the |redactList|,
 
 <div class="algorithm">
 
-  1. Let |details| be the [=map=] «
+  1. Let |details| be the [=map=] «[
       "addressLine" → empty [=list=],
       "country" → "",
       "phone" → "",
@@ -486,7 +486,7 @@ Unfortunately, even with the |redactList|,
       "recipient" → "",
       "region" → "",
       "sortingCode" → ""
-     ».
+     ]».
   1. If |redactList| doesn't [=list/contain=] "addressLine",
      set |details|["addressLine"] to the result of splitting the user-provided address line into a [=list=].
 
@@ -548,7 +548,8 @@ Unfortunately, even with the |redactList|,
 
   1. If |redactList| doesn't [=list/contain=] "sortingCode",
      set |details|["sortingCode"] to the user-provided [=physical address/sorting code=].
-  1. Return a newly created {{ContactAddress}} whose attribute's value's match those in |details|.
+  1. Return a new {{ContactAddress}} whose [=ContactAddress/address=] is a
+     [=physical address=] with the corresponding values from |details|.
 </div>
 
 
