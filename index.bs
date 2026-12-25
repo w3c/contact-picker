@@ -389,11 +389,12 @@ interface ContactsManager {
   1. [=list/For each=] |property| of |properties|:
     1. If [=contacts source=]'s [=contacts source/supported properties=] does not [=list/contain=]
         |property|, then return [=a promise rejected with=] a {{TypeError}}.
+  1. Let |origin| be [=this=]'s [=relevant settings object=]'s [=environment settings object/origin=].
   1. Set |navigable|'s [=contact picker is showing flag=].
   1. Let |promise| be [=a new promise=].
   1. Run the following steps [=in parallel=]:
     1. Let |selectedContacts| be the result of [=launching a contact picker=] with |options|'
-       `multiple` member and |properties|. If this fails, then:
+       `multiple` member, |properties|, and |origin|. If this fails, then:
       1. [=Queue a contact picker task=] to run these steps:
         1. [=Reject=] |promise| an {{InvalidStateError}} {{DOMException}}.
         1. Unset |navigable|'s [=contact picker is showing flag=].
@@ -427,12 +428,12 @@ interface ContactsManager {
 
 <div algorithm>
   To <dfn lt="launching a contact picker">launch</dfn> a contact picker with |allowMultiple| (a
-  [=boolean=]), and |properties| (a [=list=] of {{DOMString}}s), the user agent MUST present a user
+  [=boolean=]), |properties| (a [=list=] of {{DOMString}}s), and |origin|, the user agent MUST present a user
   interface that follows these rules:
 
   * If presenting a user interface fails or accessing the [=contacts source=]'s
     [=contacts source/available contacts=] fails, then return failure.
-  * The UI MUST prominently display the [=navigable/top-level traversable=]'s [=origin=].
+  * The UI MUST prominently display |origin|.
   * The UI MUST make it clear which `properties` of the contacts are requested.
 
     NOTE: This information is derived from |properties|.
